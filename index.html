@@ -697,6 +697,7 @@
         { id: "st-3", firstName: "Madina", lastName: "Rustamova", className: "4-B", levels: "3/3", game: "4/4", test: "100%", stars: 12 },
         { id: "st-4", firstName: "Bilol", lastName: "Hakimov", className: "4-D", levels: "3/3", game: "3/4", test: "90%", stars: 14 }
       ],
+      forceSlidesMode: false,
       videoSlideIdx: 0, videoPlaying: false, videoFinished: false,
       levelIdx: 0, levelAnswers: {}, levelFeedback: null,
       gameMode: "builtin", wordwallUrl: "", gameSelectedLeft: null, gameMatchedPairs: [],
@@ -819,30 +820,12 @@
     function renderYoutubePlayerHtml(rawUrl, compact = false) {
       const ytId = extractYoutubeId(rawUrl);
       if (!ytId) return "";
-      const watchUrl = `https://www.youtube.com/watch?v=${ytId}`;
-      const thumbUrl = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
-      const isHttpOrigin = window.location.protocol.startsWith("http") && window.location.origin && window.location.origin !== "null";
-      if (isHttpOrigin) {
-        const embedSrc = `https://www.youtube.com/embed/${ytId}?rel=0&playsinline=1&origin=${encodeURIComponent(window.location.origin)}`;
-        return `
-          <div class="space-y-2">
-            <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black shadow-inner">
-              <iframe src="${embedSrc}" class="w-full h-full border-0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            </div>
-            <div class="flex justify-end">
-              <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline">↗️ Agar video ochilmasa, YouTube’da ochish</a>
-            </div>
-          </div>`;
-      }
+      const embedSrc = `https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&playsinline=1`;
       return `
-        <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="block group relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-900 shadow-lg border-2 border-sky-400/40 hover:border-amber-400 transition">
-          <img src="${thumbUrl}" alt="YouTube video" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition duration-300" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex flex-col items-center justify-center p-4 text-center">
-            <div class="w-16 h-16 rounded-full bg-rose-600 group-hover:bg-rose-500 text-white flex items-center justify-center text-2xl shadow-xl group-hover:scale-110 transition">▶</div>
-            <div class="mt-3 px-4 py-1.5 rounded-full bg-black/70 text-white text-xs sm:text-sm font-bold">YouTube’da tomosha qilish ↗️</div>
-            ${compact ? "" : `<p class="mt-1 text-[11px] text-slate-200">Sayt GitHub Pages’ga yuklanganda video shu yerning o‘zida ham o‘ynaydi</p>`}
-          </div>
-        </a>`;
+        <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black shadow-lg border border-slate-700/60">
+          <iframe src="${embedSrc}" class="w-full h-full border-0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      `;
     }
 
     function buildExportHtml(kind) {
@@ -1169,10 +1152,10 @@
                   <span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 font-bold">🎬 ${tr("videoCardBadge")}</span>
                   <span id="hero-vid-num" class="px-2.5 py-1 rounded-full bg-white/15 text-sky-100 font-semibold"></span>
                 </div>
-                <div class="py-3 text-center space-y-2">
-                  <div id="hero-vid-visual" class="text-2xl sm:text-3xl font-display font-bold text-amber-200 anim-float"></div>
-                  <h3 id="hero-vid-title" class="font-display text-lg font-bold text-white leading-snug"></h3>
-                  <p id="hero-vid-slide" class="text-xs text-sky-200 line-clamp-2"></p>
+                <div id="hero-vid-media" class="relative rounded-2xl overflow-hidden bg-black/60 border border-white/10 aspect-video flex items-center justify-center mb-2.5"></div>
+                <div class="text-center space-y-1">
+                  <h3 id="hero-vid-title" class="font-display text-base sm:text-lg font-bold text-white leading-snug truncate"></h3>
+                  <p id="hero-vid-slide" class="text-xs text-sky-200 line-clamp-1"></p>
                 </div>
                 <div class="mt-3 pt-3 border-t border-white/15 flex items-center justify-between">
                   <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 group-hover:text-amber-200">
@@ -1278,8 +1261,10 @@
       const total = topic.videoSlides.length;
       const pct = Math.round(((appState.videoSlideIdx + 1) / total) * 100);
       let videoPlayerHtml = "";
-      if (customVid && customVid.type === "file") videoPlayerHtml = `<div class="rounded-3xl overflow-hidden bg-black shadow-inner"><video src="${customVid.src}" controls class="w-full max-h-[420px] mx-auto"></video></div>`;
-      else if (customVid && customVid.type === "url") {
+      const showSlidesOnly = appState.forceSlidesMode && customVid;
+      if (customVid && !showSlidesOnly && customVid.type === "file") {
+        videoPlayerHtml = `<div class="rounded-3xl overflow-hidden bg-black shadow-inner"><video src="${customVid.src}" controls class="w-full max-h-[420px] mx-auto"></video></div>`;
+      } else if (customVid && !showSlidesOnly && customVid.type === "url") {
         const embedUrl = normalizeVideoUrl(customVid.src);
         videoPlayerHtml = extractYoutubeId(customVid.src)
           ? renderYoutubePlayerHtml(customVid.src, false)
@@ -1307,7 +1292,11 @@
       }
       return `
         <div class="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm p-5 sm:p-8 space-y-6 animate-pop">
-          <div class="flex items-center justify-between flex-wrap gap-2"><span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-200 text-xs font-bold">${tr("step3Badge")}</span>${customVid ? `<span class="text-xs font-bold text-emerald-600">🎬 Admin video</span>` : `<span class="text-xs font-semibold text-slate-500">${appState.videoSlideIdx + 1} / ${total}</span>`}</div>
+          <div class="flex items-center justify-between flex-wrap gap-2"><span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-200 text-xs font-bold">${tr("step3Badge")}</span>${customVid ? `
+              <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-700 p-1 rounded-xl">
+                <button id="mode-yt-btn" class="px-3 py-1 rounded-lg text-xs font-bold transition ${!appState.forceSlidesMode ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300'}">▶️ Video Player</button>
+                <button id="mode-slides-btn" class="px-3 py-1 rounded-lg text-xs font-bold transition ${appState.forceSlidesMode ? 'bg-sky-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300'}">🎬 Interaktiv Dars</button>
+              </div>` : `<span class="text-xs font-semibold text-slate-500">${appState.videoSlideIdx + 1} / ${total}</span>`}</div>
           ${videoPlayerHtml}
           <div class="flex flex-wrap items-center justify-end gap-3 pt-2"><button data-go-step="4" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base shadow-md transition btn-bounce">${tr("goStep4")}</button></div>
         </div>`;
@@ -1515,13 +1504,47 @@
     }
 
     function updateHeroVideoCard() {
-      const card = document.getElementById("hero-video-card"); if (!card) return;
-      const t = TOPICS[appState.heroVideoIdx % TOPICS.length]; const slide = t.videoSlides[0];
-      document.getElementById("hero-vid-num").textContent = `${t.num}-bo‘lim`;
-      document.getElementById("hero-vid-visual").textContent = slide.visual;
+      const card = document.getElementById("hero-video-card");
+      if (!card) return;
+      const t = TOPICS[appState.heroVideoIdx % TOPICS.length];
+      const slide = t.videoSlides[0];
+      const customVid = appState.customVideos[t.id];
+      const mediaBox = document.getElementById("hero-vid-media");
+      const numEl = document.getElementById("hero-vid-num");
+
+      if (mediaBox) {
+        if (customVid && customVid.type === "file") {
+          mediaBox.innerHTML = `<video src="${customVid.src}" muted autoplay loop playsinline class="w-full h-full object-cover"></video><div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition"><span class="w-12 h-12 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-lg shadow-lg">▶</span></div>`;
+        } else if (customVid && customVid.type === "url") {
+          const ytId = extractYoutubeId(customVid.src);
+          if (ytId) {
+            mediaBox.innerHTML = `<img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="Video" class="w-full h-full object-cover" /><div class="absolute inset-0 bg-black/30 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-rose-600 text-white flex items-center justify-center text-lg shadow-xl group-hover:scale-110 transition">▶</span></div>`;
+          } else {
+            mediaBox.innerHTML = `<video src="${customVid.src}" muted autoplay loop playsinline class="w-full h-full object-cover"></video>`;
+          }
+        } else {
+          mediaBox.innerHTML = `
+            <div class="w-full h-full bg-gradient-to-br from-slate-900 via-indigo-950 to-sky-900 flex flex-col justify-between p-3 relative">
+              <div class="flex-1 flex items-center justify-center">
+                <div class="text-2xl sm:text-3xl font-display font-bold text-amber-200 anim-float text-center">${slide.visual}</div>
+              </div>
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <span class="w-11 h-11 rounded-full bg-amber-400/90 text-slate-950 flex items-center justify-center text-sm shadow-lg group-hover:scale-110 transition">▶</span>
+              </div>
+              <div class="w-full space-y-1 z-10">
+                <div class="w-full h-1 bg-white/20 rounded-full overflow-hidden"><div class="h-full w-1/3 bg-amber-400 rounded-full"></div></div>
+                <div class="flex justify-between text-[10px] text-sky-200 font-semibold"><span>0:00</span><span>${L(t.duration)}</span></div>
+              </div>
+            </div>`;
+        }
+      }
+
+      if (numEl) numEl.textContent = `${t.num}-bo‘lim`;
       document.getElementById("hero-vid-title").textContent = L(t.title);
       document.getElementById("hero-vid-slide").textContent = L(slide.text);
-      document.getElementById("hero-vid-dots").innerHTML = TOPICS.map((_, i) => `<span class="w-1.5 h-1.5 rounded-full ${i === (appState.heroVideoIdx % TOPICS.length) ? "bg-amber-400 w-3" : "bg-white/30"} transition-all"></span>`).join("");
+      document.getElementById("hero-vid-dots").innerHTML = TOPICS.map((_, i) =>
+        `<span class="w-1.5 h-1.5 rounded-full ${i === (appState.heroVideoIdx % TOPICS.length) ? "bg-amber-400 w-3" : "bg-white/30"} transition-all"></span>`
+      ).join("");
     }
 
     let heroCarouselTimer = null;
@@ -1710,6 +1733,10 @@
       });
 
       // Video controls
+      const modeYtBtn = document.getElementById("mode-yt-btn");
+      if (modeYtBtn) modeYtBtn.addEventListener("click", () => { appState.forceSlidesMode = false; render(); });
+      const modeSlidesBtn = document.getElementById("mode-slides-btn");
+      if (modeSlidesBtn) modeSlidesBtn.addEventListener("click", () => { appState.forceSlidesMode = true; render(); });
       const vPlay = document.getElementById("video-play-btn");
       if (vPlay) vPlay.addEventListener("click", () => { if (appState.videoPlaying) { stopVideoTimer(); appState.videoPlaying = false; render(); } else { if (appState.videoFinished) appState.videoSlideIdx = 0; appState.videoFinished = false; startVideoTimer(); } });
       const vPrev = document.getElementById("video-prev-btn");
