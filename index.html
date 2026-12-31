@@ -301,6 +301,14 @@
     @media(max-width:700px){.mq .dfw:not(.pt){grid-template-columns:1fr}.mq .dfw{gap:6px}.mq .dfw.pt{max-width:none}.mq .dfp{border-width:3px;border-radius:14px}.mq .dfm{width:30px;height:30px;font-size:18px}.mq .rbw{padding:10px}.mq .ck .ccc{font-size:14px}.mq .cks .cfc{width:104px;height:116px}.mq .cks img{max-height:98px}.mq .cf{height:96px}.mq .cf img{max-height:96px}.mq .ch,.mq .co,.mq .ct{font-size:25px}.mq .mgq{white-space:normal;width:94%}.mq .mgq.in{width:auto}}
     @media(min-width:701px){.mq .rchip{display:none}}
     @media(prefers-reduced-motion:reduce){.mq *{animation:none!important}}
+    /* Mavzu kartalari */
+    .tpx{background:linear-gradient(160deg,#dff3ff,#fff6e2 60%,#ffe9d2);box-shadow:0 10px 30px #0b4a7a14}html.dark .tpx{background:linear-gradient(160deg,#10263a,#1b1a22)}
+    .tpgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.tpc{grid-column:span 2;display:flex;flex-direction:column;text-align:left;background:#fff;overflow:hidden;box-shadow:0 5px 16px #7c3a0026;transition:transform .2s,box-shadow .2s;color:#0b1147}html.dark .tpc{background:#1e293b;color:#fdf4e3}.tpc:nth-child(n+4):nth-child(-n+7){grid-column:span 3}.tpc:hover{transform:translateY(-5px);box-shadow:0 14px 28px #7c3a0038}
+    .tpi{display:block;position:relative;aspect-ratio:1.95;background-size:cover;background-position:50% 45%}.tpc:nth-child(n+4):nth-child(-n+7) .tpi{aspect-ratio:2.5}.tpn{position:absolute;left:12px;top:12px;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:#fff;font:700 24px/1 'Fredoka',sans-serif;border:3px solid #fff;box-shadow:0 3px 8px #0005}.tps{position:absolute;right:12px;top:14px}.tps>*{box-shadow:0 2px 7px #0004}
+    .tpf{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#fff8ea;color:#0b1147;border-radius:99px;padding:5px 20px;font:700 clamp(20px,2vw,27px)/1.2 'Fredoka',sans-serif;white-space:nowrap;box-shadow:0 4px 12px #0005;border-bottom:3px solid #f0c987}.tpf u{text-decoration:none;color:#d95500;font-family:Georgia,'Times New Roman',serif;font-style:italic}
+    .tpb{display:flex;align-items:center;gap:12px;padding:14px 16px 16px;flex:1}.tpt{flex:1}.tpt b{display:block;font:700 23px/1.15 'Fredoka',sans-serif}.tpt small{display:block;font-size:14px;line-height:1.45;color:#5b6472;margin:4px 0 8px}html.dark .tpt small{color:#b8c2d0}.tpt i{font-style:normal;font-size:14px;font-weight:700;color:#c24e00}html.dark .tpt i{color:#ffb27a}.tpg{flex:none;width:52px;height:52px;border-radius:50%;background:#ff6a00;color:#fff;display:grid;place-items:center;box-shadow:0 3px 8px #ff6a0055}.tpg svg{width:30px}
+    @media(max-width:1023px){.tpgrid{grid-template-columns:1fr 1fr}.tpc,.tpc:nth-child(n+4):nth-child(-n+7){grid-column:auto}.tpc:nth-child(n) .tpi{aspect-ratio:1.95}.tpc:nth-child(7):last-child{grid-column:1/-1}.tpc:nth-child(7):last-child .tpi{aspect-ratio:2.6}}
+    @media(max-width:639px){.tpgrid{grid-template-columns:1fr}.tpc:nth-child(n) .tpi{aspect-ratio:2!important}}
     /* Video pleyer */
     .vp{position:relative;aspect-ratio:16/9;width:100%;border-radius:20px;overflow:hidden;background:#020617}
     .vp iframe,.vp>video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
@@ -1619,7 +1627,7 @@ const PAIR={sonli:()=>{const a=R(2,9),b=R(2,9);return Math.random()<.5?[`${a} + 
           gd: { bozor: "Xarid pulini hisoblang", tarozi: "Quti vaznini toping", baqa: "To‘g‘ri javobga sakrang", avtobus: "Yo‘lovchilarni sanang", usta: "Taxtani o‘lchab kesing", bog: "Ko‘chatlarni hisoblang", lift: "Yukni me’yorida orting", poyga: "To‘g‘ri yechib, marraga yeting", shar: "To‘g‘ri sharni ushlang", raketa: "Javobni yozib, raketani uchiring", choqqi: "3 ta yurak bilan cho‘qqiga chiqing", xotira: "Misolni javobi bilan toping", rost: "45 soniyada tengliklarni tekshiring", tez: "20 soniyada javob bering", juft: "Misolni javobi bilan juftlang", charx: "Charxni aylantirib, ball yuting", arqon: "Ikki kishilik bellashuv" },
           grp: ["Ifodalar", "Tenglamalar", "Tengsizliklar"], allg: "Aralash", fxOk: ["Barakalla!","Zo‘r!","Qoyil!","Ofarin!"], fxNo: ["Yana urinib ko‘r!","Bir o‘ylab ko‘r!"], rnd: "Tasodifiy o‘yin", more: n => `Yana ${n} ta o‘yin`, less: "Kamroq ko‘rsatish", play: "O‘ynash", stage: i => `${i}-bosqich`, check: "Tekshirish", som: "so‘m", cm: "sm", dm: "dm", m1: "1 m",
           fruit: ["Olma", "Nok", "Uzum"], buy: s => `${s} xarid qiling.`, budget: (m, k) => `${m}dan oshirmay, kamida 2 xil mevadan jami ${k} kg oling.`, hello: "Keling, marhamat!", hmm: "Yana bir o‘ylab ko‘ring...", change: "Qaytim qancha bo‘ladi?", thanks: "Barakalla! Yana keling!", basket: "Savatim", money: "Pulim", total: "Jami", rest: "Qoldiq", empty: "Savat bo‘sh", over: s => `Yana ${s} kerak. Qaysi mahsulotni almashtirasiz?`, list: (f, a, b) => `Topshiriqqa qarang: ${f} — ${a} kg kerak, savatda ${b} kg.`, kgn: (a, b) => `Jami ${a} kg kerak, savatda ${b} kg.`, kinds: "Kamida 2 xil meva oling.", chHint: (a, b) => `${a} dan ${b} ni ayiring.`,
-          busQ: f => `Bekatdan keyin salonda ${f} yo‘lovchi qoldi. Boshida nechta edi?`, off: k => `${k} kishi tushdi`, onb: k => `${k} kishi chiqdi`, undo: "Orqaga qaytaring:", ppl: k => `Salonda: ${k}`, busOk: x => `To‘g‘ri! x = ${x}.`, busNo: (t, f) => `Tekshiramiz: ${t}, lekin ${f} chiqishi kerak. Tushganlarni salonga qaytaring, chiqqanlarni tushiring.`,
+          busQ: f => `Bekatdan keyin salonda ${f} yo‘lovchi qoldi. Boshida nechta edi?`, off: k => `${k} kishi tushdi`, onb: k => `${k} kishi mindi`, undo: "Orqaga qaytaring:", ppl: k => `Salonda: ${k}`, busOk: x => `To‘g‘ri! x = ${x}.`, busNo: (t, f) => `Tekshiramiz: ${t}, lekin ${f} chiqishi kerak. Tushganlarni salonga qaytaring, minganlarni tushiring.`,
           ustaQ: (a, b) => `Tokchaga ${a} taxta kerak. ${b} uzunlikdagi taxtaning kesish joyini belgilang.`, mark: "Kesish joyi", saw: "Kesish", short: v => `${v} sm — kalta bo‘lib qoladi. Belgini o‘ngga suring.`, long: v => `${v} sm — uzun bo‘lib qoladi. Belgini chapga suring.`, sawed: v => `${v} sm kesildi!`, left: "Necha sm taxta ortib qoldi?", leftNo: (a, b) => `Butun taxta ${a} sm, kesilgani ${b} sm. Ayirib ko‘ring.`,
           bog0: (k, t) => `Har qatorda ${k} tadan ko‘chat bor. Jami ${t} ta bo‘lishi uchun qator qo‘shing.`, bog1: (k, n) => `Har qatorda ${k} tadan ko‘chat bor. n = ${n} bo‘lsa, jami nechta ko‘chat bo‘ladi?`, bog2: (k, t) => `Har qatorga ${k} tadan jami ${t} ta ko‘chat ekildi. Nechta qator bo‘ldi?`, rowP: "+ Qator qo‘shish", rowM: "− Qator olish", bogOk: "Barakalla! Bog‘ tayyor.", bogLess: d => `Yana ${d} ta ko‘chat yetishmaydi.`, bogMore: d => `${d} ta ko‘chat ortiqcha.`, bogH1: (k, n) => `${k} ni ${n} marta qo‘shib ko‘ring.`, bogH2: t => `${t} chiqishi kerak.`,
           liftQ: l => `Lift ${l} kg gacha ko‘taradi. Qutilarni tanlab, iloji boricha to‘liq yuklang.`, liftX: (a, l) => `Liftda ${a} kg yuk bor. Lift ${l} kg gacha ko‘taradi. x eng ko‘pi bilan nechaga teng?`, run: "Yurgizish", liftE: "Avval quti tanlang.", heavy: d => `Lift yurmadi: ${d} kg ortiqcha!`, room: d => `Lift yuradi, lekin yana ${d} kg sig‘adi.`, liftEq: l => `${l} ≤ ${l} — to‘g‘ri! Teng bo‘lganda ham lift yuradi.`,
@@ -2158,32 +2166,20 @@ function playGame(el,k,topicId,onEnd,back,onNext){const $=s=>el.querySelector(s)
           </div>
 
           <!-- 7 Math Topic Sections Grid -->
-          <div id="topics-section" class="space-y-4">
+          <div id="topics-section" class="tpx rounded-3xl p-4 sm:p-7 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">${tr("chooseTopic")} <span class="anim-bounce-soft">📐</span></h2>
               <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">${tr("clickToStart")}</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="tpgrid">
               ${TOPICS.map(topic => {
                 const status = appState.topicStatus[topic.id] || "boshlanmagan";
+                const [bgi, fml] = TOPIC_ART[topic.id] || [TOPIC_BG[topic.num % TOPIC_BG.length], ""];
                 return `
-                  <button data-open-topic="${topic.id}" class="grade-card text-left bg-white dark:bg-slate-800 rounded-3xl p-5 border-2 border-slate-100 dark:border-slate-700 hover:border-sky-400 shadow-md flex flex-col justify-between gap-4 group">
-                    <div class="space-y-3">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="w-11 h-11 rounded-2xl bg-gradient-to-br ${topic.color} text-white text-2xl flex items-center justify-center shadow-sm anim-wiggle">${topic.icon}</span>
-                        ${getStatusBadge(status)}
-                      </div>
-                      <div>
-                        <div class="text-xs font-bold text-sky-600 dark:text-sky-400 uppercase tracking-wide">${topic.num}-bo‘lim • ⏱️ ${L(topic.duration)}</div>
-                        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition mt-0.5">${L(topic.title)}</h3>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">${L(topic.desc)}</p>
-                      </div>
-                    </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-700 text-sm font-bold text-sky-600 dark:text-sky-400">
-                      <span>${status === "bajarilgan" ? tr("reviewLesson") : status === "jarayonda" ? tr("continueLesson") : tr("startLesson")}</span>
-                      <span class="group-hover:translate-x-1 transition-transform">→</span>
-                    </div>
+                  <button data-open-topic="${topic.id}" class="grade-card tpc rounded-3xl">
+                    <span class="tpi" style="background-image:var(--im-${bgi})"><span class="tpn bg-gradient-to-br ${topic.color}">${topic.num}</span><span class="tps">${getStatusBadge(status)}</span>${fml ? `<em class="tpf">${fml}</em>` : ""}</span>
+                    <span class="tpb"><span class="tpt"><b>${L(topic.title)}</b><small>${L(topic.desc)}</small><i>⏱️ ${L(topic.duration)} · ${status === "bajarilgan" ? tr("reviewLesson") : status === "jarayonda" ? tr("continueLesson") : tr("startLesson")}</i></span><span class="tpg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span>
                   </button>`;
               }).join("")}
             </div>
@@ -2568,6 +2564,9 @@ function playGame(el,k,topicId,onEnd,back,onNext){const $=s=>el.querySelector(s)
     }
 
     function openMantiq() { stopVideoTimer(); MantiqOlami.home(); appState.view = "mantiq"; appState.activeNavTab = "mantiq"; playTone("click"); render(); MantiqOlami.top(); const nb = document.querySelector("[data-nav-tab=mantiq]"); nb.parentElement.scrollLeft = nb.offsetLeft - nb.parentElement.clientWidth / 2 + nb.offsetWidth / 2; }
+
+    // Mavzu kartasidagi manzara va misol
+    const TOPIC_ART = { "m-1": ["c_bozor", "4 + 3"], "m-2": ["sky", "<u>a</u> + 5"], "m-3": ["c_tarozi", "<u>x</u> − 2 = 5"], "m-4": ["dr", "<u>x</u> · 3 = 12"], "m-5": ["c_avtobus", "<u>x</u> + 5 − 4 = 14"], "m-6": ["c_usta", "7 &lt; 10"], "m-7": ["do", "3 &lt; <u>x</u> &lt; 8"] }, TOPIC_BG = ["c_bog", "river", "valley", "park"];
 
     function openTopic(topicId) {
       stopVideoTimer();
