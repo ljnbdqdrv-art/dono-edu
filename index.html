@@ -418,12 +418,10 @@
   <!-- Top Leaderboard Ad Banner -->
   <div id="top-leaderboard-ad" class="max-w-6xl mx-auto px-4 sm:px-6 pt-4"></div>
 
-  <!-- Main Layout with Side Ad Banners -->
+  <!-- Main Layout -->
   <div class="max-w-6xl mx-auto px-3 sm:px-6"><div id="holiday-banner"></div></div>
   <div class="max-w-[1440px] mx-auto px-2 sm:px-4 flex items-start justify-center gap-4">
-    <aside id="left-side-ad" class="hidden xl:block w-44 shrink-0 sticky top-36 pt-6"></aside>
     <main id="app-root" class="flex-1 max-w-6xl min-w-0 px-2 sm:px-4 py-6 sm:py-8 pb-16"></main>
-    <aside id="right-side-ad" class="hidden xl:block w-44 shrink-0 sticky top-36 pt-6"></aside>
   </div>
 
   <!-- Footer -->
@@ -2515,8 +2513,6 @@ function playGame(el,k,topicId,onEnd,back,onNext){const $=s=>el.querySelector(s)
     function renderAdSlots() {
       const ad = appState.adBanner;
       const topEl = document.getElementById("top-leaderboard-ad");
-      const leftEl = document.getElementById("left-side-ad");
-      const rightEl = document.getElementById("right-side-ad");
       const linkHref = ad.linkUrl && ad.linkUrl.startsWith("https://") ? ad.linkUrl : "#";
 
       if (topEl) {
@@ -2530,16 +2526,6 @@ function playGame(el,k,topicId,onEnd,back,onNext){const $=s=>el.querySelector(s)
             ${ad.linkUrl && ad.linkUrl.startsWith("https://") ? `<a href="${linkHref}" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shrink-0">${tr("adBtn")}</a>` : `<span class="text-xs font-bold text-sky-700 dark:text-sky-300 shrink-0">📢 Dono edu Ads</span>`}
           </div>`;
       }
-
-      const sideHtml = `
-        <div class="rounded-2xl bg-white dark:bg-slate-800 border-2 border-dashed border-sky-200 dark:border-slate-700 p-3 text-center space-y-2.5 shadow-sm">
-          <span class="inline-block px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-200 text-[10px] font-bold">Sizning reklamangiz uchun joy</span>
-          ${ad.mediaType === "image" ? `<img src="${ad.src}" alt="Reklama" class="w-full h-36 object-cover rounded-xl" />` : `<div class="h-36 rounded-xl bg-slate-900 text-white flex items-center justify-center text-2xl">🎬 Video</div>`}
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">${ad.title || "Reklama beruvchilar uchun yon panel"}</p>
-          ${ad.linkUrl && ad.linkUrl.startsWith("https://") ? `<a href="${linkHref}" target="_blank" rel="noopener noreferrer" class="block w-full py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold">${tr("adBtn")}</a>` : ""}
-        </div>`;
-      if (leftEl) leftEl.innerHTML = sideHtml;
-      if (rightEl) rightEl.innerHTML = sideHtml;
     }
 
     function openPricingModal() {
@@ -2849,7 +2835,7 @@ function playGame(el,k,topicId,onEnd,back,onNext){const $=s=>el.querySelector(s)
 
     const fpBtn = document.getElementById("footer-pricing-btn"); if (fpBtn) fpBtn.addEventListener("click", openPricingModal);
     const faBtn = document.getElementById("footer-ad-btn");
-    if (faBtn) faBtn.addEventListener("click", () => { document.getElementById("info-modal-title").textContent = "📢 Reklama beruvchilar uchun"; document.getElementById("info-modal-body").innerHTML = `<p>Saytning yuqori banneri, yon panellari va asosiy reklama blokini Admin panelidagi <strong>📢 Reklama</strong> bo‘limidan boshqarish mumkin.</p>`; document.getElementById("info-modal").classList.remove("hidden"); });
+    if (faBtn) faBtn.addEventListener("click", () => { document.getElementById("info-modal-title").textContent = "📢 Reklama beruvchilar uchun"; document.getElementById("info-modal-body").innerHTML = `<p>Saytning yuqori banneri va asosiy reklama blokini Admin panelidagi <strong>📢 Reklama</strong> bo‘limidan boshqarish mumkin.</p>`; document.getElementById("info-modal").classList.remove("hidden"); });
 
     // =========================================================================
     // 10. FASL VA BAYRAM EFFEKTLARI (Toshkent vaqti bo'yicha o'zi almashadi)
